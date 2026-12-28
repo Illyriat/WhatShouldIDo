@@ -60,6 +60,16 @@ export interface Character {
   // Reward tier in this character's home campaign. null when the addon has no data yet,
   // or the character has no home campaign.
   campaignTier: CampaignTierStatus | null
+  // Scrying skill is high enough for the Al-esh Ascension Coin. null when the addon has
+  // no data yet for this character.
+  canScryCoin: boolean | null
+}
+
+// Antiquity progress recorded by the WhatShouldIDoDataCollector addon.
+export interface AntiquityProgress {
+  coinRecovered: boolean
+  coinHasLead: boolean
+  treasures: { id: number; recovered: boolean }[]
 }
 
 // Straight from the game's GetPlayerCampaignRewardTierInfo for the character's home
@@ -87,6 +97,8 @@ export interface Account {
   // megaserver (see WealthAmounts), same account+realm scoping as championPoints. Empty
   // when the WhatShouldIDoDataCollector addon has no data yet for that realm.
   bankWealth: Record<string, WealthAmounts>
+  // Keyed by server, same account+realm scoping as championPoints.
+  antiquities: Record<string, AntiquityProgress>
 }
 
 export interface PledgeMaster {

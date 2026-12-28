@@ -7,6 +7,7 @@ import { extractAllianceRankStatus } from './allianceRankExtractor'
 import { extractChampionPoints } from './championPointsExtractor'
 import { extractCharacterWealth, extractBankWealth } from './wealthExtractor'
 import { extractCampaignTiers } from './campaignTierExtractor'
+import { extractAntiquities, extractCoinScrying } from './antiquitiesExtractor'
 
 const NO_RIDING_DATA: RidingStatus = { ridingMaxed: false, readyToTrainRiding: false }
 
@@ -78,7 +79,7 @@ export async function buildAccounts(documentsOverride?: string): Promise<Account
   // All of these read the same file (one shared parse - see luaSavedVarsParser.ts) and
   // differ only in scope: per-character data is keyed by charId, while Champion Points
   // and the shared bank are account+realm scoped (account -> realm -> value).
-  const [rawAccountLists, dungeonQuestMaps, ridingMaps, allianceRankMaps, wealthMaps, championPointsMaps, bankWealthMaps, campaignTierMaps] =
+  const [rawAccountLists, dungeonQuestMaps, ridingMaps, allianceRankMaps, wealthMaps, championPointsMaps, bankWealthMaps, campaignTierMaps, antiquityMaps, coinScryingMaps] =
     await Promise.all([
       fromEachFile(extractCharacters),
       fromEachFile(extractCompletedDungeonQuests),
@@ -87,7 +88,9 @@ export async function buildAccounts(documentsOverride?: string): Promise<Account
       fromEachFile(extractCharacterWealth),
       fromEachFile(extractChampionPoints),
       fromEachFile(extractBankWealth),
-      fromEachFile(extractCampaignTiers)
+      fromEachFile(extractCampaignTiers),
+      fromEachFile(extractAntiquities),
+      fromEachFile(extractCoinScrying)
     ])
 
   const rawAccounts = mergeRawAccounts(rawAccountLists)
@@ -98,6 +101,8 @@ export async function buildAccounts(documentsOverride?: string): Promise<Account
   const championPointsByAccount = mergeNestedMaps(championPointsMaps)
   const bankWealthByAccount = mergeNestedMaps(bankWealthMaps)
   const campaignTierByCharId = mergeMaps(campaignTierMaps)
+  const antiquitiesByAccount = mergeNestedMaps(antiquityMaps)
+  const coinScryingByCharId = mergeMaps(coinScryingMaps)
 
   const accounts: Account[] = []
 
@@ -113,18 +118,21 @@ export async function buildAccounts(documentsOverride?: string): Promise<Account
         readyToTrainRiding: riding.readyToTrainRiding,
         allianceRank: allianceRankByCharId.get(character.charId) ?? null,
         wealth: wealthByCharId.get(character.charId) ?? null,
-        campaignTier: campaignTierByCharId.get(character.charId) ?? null
+        campaignTier: campaignTierByCharId.get(character.charId) ?? null,
+        canScryCoin: coinScryingByCharId.get(character.charId) ?? null
       }
     })
 
     const championPoints = championPointsByAccount.get(rawAccount.accountName)
     const bankWealth = bankWealthByAccount.get(rawAccount.accountName)
+    const antiquities = antiquitiesByAccount.get(rawAccount.accountName)
 
     accounts.push({
       accountName: rawAccount.accountName,
       characters: characters.sort((a, b) => a.charName.localeCompare(b.charName)),
       championPoints: championPoints ? Object.fromEntries(championPoints) : {},
-      bankWealth: bankWealth ? Object.fromEntries(bankWealth) : {}
+      bankWealth: bankWealth ? Object.fromEntries(bankWealth) : {},
+      antiquities: antiquities ? Object.fromEntries(antiquities) : {}
     })
   }
 
