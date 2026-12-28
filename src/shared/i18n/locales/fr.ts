@@ -129,6 +129,8 @@ export const fr: typeof en = {
     achievement: 'Succès',
     inProgress: 'En cours',
     earned: 'Succès obtenu',
+    earnedNotice: 'Succès obtenu : Al-esh Ascension Coin ! ({{account}}, {{server}})',
+    earnedView: 'Voir',
     nextStep: 'Prochaine étape',
     stepTreasures: "La piste de la pièce n'est disponible qu'une fois les {{total}} trésors excavés - il en reste {{left}}. Sondez et excavez ceux marqués « Prêt à sonder » ci-dessous. Chacun débloque le suivant dans sa zone.",
     stepExamine: 'Tous les trésors sont excavés. Rendez-vous au Cercle des antiquaires à Solitude, en Bordeciel occidentale, et examinez la collection de pièces (Curious Coin Collection) sur une commode au dernier étage pour obtenir la piste.',

@@ -3,6 +3,7 @@ import { join } from 'path'
 import { homedir } from 'os'
 import {
   validateDisabledFeatures,
+  validateDismissedNotices,
   validateDocumentsPathOverride,
   validateLanguage
 } from '../../../src/main/ipc/validation'
@@ -37,6 +38,18 @@ describe('validateDisabledFeatures', () => {
   it('rejects anything that is not an array', () => {
     expect(() => validateDisabledFeatures('alchemy')).toThrow(TypeError)
     expect(() => validateDisabledFeatures(null)).toThrow(TypeError)
+  })
+})
+
+describe('validateDismissedNotices', () => {
+  it('accepts a list of ids', () => {
+    expect(validateDismissedNotices(['a', 'b'])).toEqual(['a', 'b'])
+    expect(validateDismissedNotices([])).toEqual([])
+  })
+
+  it('rejects non-arrays and non-string ids', () => {
+    expect(() => validateDismissedNotices('a')).toThrow(TypeError)
+    expect(() => validateDismissedNotices(['a', 1])).toThrow(TypeError)
   })
 })
 

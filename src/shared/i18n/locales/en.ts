@@ -125,6 +125,8 @@ export const en = {
     achievement: 'Achievement',
     inProgress: 'In progress',
     earned: 'Achievement earned',
+    earnedNotice: 'Achievement earned: Al-esh Ascension Coin! ({{account}}, {{server}})',
+    earnedView: 'View',
     nextStep: 'Next step',
     stepTreasures: "The coin's lead isn't available until all {{total}} treasures are excavated - {{left}} to go. Scry and excavate the ones marked 'Ready to scry' below. Each one unlocks the next in its zone.",
     stepExamine: 'Every treasure is done. Go to the Antiquarian Circle in Solitude, Western Skyrim, and examine the Curious Coin Collection on a dresser on the top floor to get the lead.',

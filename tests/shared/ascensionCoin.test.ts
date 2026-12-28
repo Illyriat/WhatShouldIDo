@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { COIN_ZONES, getCoinProgress } from '../../src/shared/ascensionCoin'
+import { COIN_ZONES, getCoinProgress, getEarnedCoins } from '../../src/shared/ascensionCoin'
 import type { AntiquityProgress } from '../../src/shared/types'
 
 function progressWith(recovered: (id: number) => boolean, overrides: Partial<AntiquityProgress> = {}): AntiquityProgress {
@@ -49,5 +49,19 @@ describe('getCoinProgress', () => {
     expect(result.unknown).toBe(result.total)
     expect(result.stage).toBe('treasures')
     expect(result.zones.some((z) => z.complete)).toBe(false)
+  })
+})
+
+describe('getEarnedCoins', () => {
+  it('returns only the account and server pairs that have excavated the coin', () => {
+    const earned = progressWith(() => true, { coinRecovered: true })
+    const notYet = progressWith(() => true, { coinHasLead: true })
+    const result = getEarnedCoins([
+      { accountName: '@a', antiquities: { EU: earned, NA: notYet } },
+      { accountName: '@b', antiquities: { EU: earned } },
+      { accountName: '@c', antiquities: {} }
+    ])
+    expect(result.map((c) => [c.accountName, c.server])).toEqual([['@a', 'EU'], ['@b', 'EU']])
+    expect(new Set(result.map((c) => c.noticeId)).size).toBe(2)
   })
 })

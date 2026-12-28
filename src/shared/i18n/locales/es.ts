@@ -128,6 +128,8 @@ export const es: typeof en = {
     achievement: 'Logro',
     inProgress: 'En curso',
     earned: 'Logro conseguido',
+    earnedNotice: '¡Logro conseguido: Al-esh Ascension Coin! ({{account}}, {{server}})',
+    earnedView: 'Ver',
     nextStep: 'Siguiente paso',
     stepTreasures: "La pista de la moneda no aparece hasta excavar los {{total}} tesoros; quedan {{left}}. Localiza y excava los marcados como «Listo para localizar». Cada uno desbloquea el siguiente de su zona.",
     stepExamine: 'Todos los tesoros están excavados. Ve al Círculo de Anticuarios en Soledad, Skyrim Occidental, y examina la colección de monedas (Curious Coin Collection) sobre una cómoda del último piso para conseguir la pista.',

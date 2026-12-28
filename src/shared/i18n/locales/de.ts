@@ -128,6 +128,8 @@ export const de: typeof en = {
     achievement: "Errungenschaft",
     inProgress: "In Arbeit",
     earned: "Errungenschaft erhalten",
+    earnedNotice: "Errungenschaft erhalten: Al-esh Ascension Coin! ({{account}}, {{server}})",
+    earnedView: "Ansehen",
     nextStep: "Nächster Schritt",
     stepTreasures: "Die Spur zur Münze gibt es erst, wenn alle {{total}} Schätze ausgegraben sind - noch {{left}} übrig. Erspähe und grabe die unten als „Bereit zum Erspähen“ markierten aus. Jeder schaltet den nächsten in seinem Gebiet frei.",
     stepExamine: "Alle Schätze sind ausgegraben. Geh zum Zirkel der Antiquare in Einsamkeit, Westliches Himmelsrand, und untersuche die Münzsammlung (Curious Coin Collection) auf einer Kommode im obersten Stockwerk, um die Spur zu erhalten.",

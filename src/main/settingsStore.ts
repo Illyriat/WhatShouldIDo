@@ -5,6 +5,7 @@ import { readFile, writeFile, mkdir } from 'fs/promises'
 interface PersistedSettings {
   documentsPathOverride?: string
   disabledFeatures?: string[]
+  dismissedNotices?: string[]
   language?: string
 }
 

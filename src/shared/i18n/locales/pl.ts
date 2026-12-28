@@ -141,6 +141,8 @@ const plTranslation = {
     achievement: 'Osiągnięcie',
     inProgress: 'W toku',
     earned: 'Osiągnięcie zdobyte',
+    earnedNotice: 'Osiągnięcie zdobyte: Al-esh Ascension Coin! ({{account}}, {{server}})',
+    earnedView: 'Zobacz',
     nextStep: 'Następny krok',
     stepTreasures: "Trop monety pojawi się dopiero po wykopaniu wszystkich skarbów ({{total}}) - pozostało: {{left}}. Zlokalizuj i wykop te oznaczone poniżej jako „Gotowy do lokalizacji”. Każdy odblokowuje następny w swojej strefie.",
     stepExamine: 'Wszystkie skarby są wykopane. Idź do Kręgu Antykwariuszy w Samotni w Zachodnim Skyrim i obejrzyj kolekcję monet (Curious Coin Collection) na komodzie na najwyższym piętrze, aby zdobyć trop.',

@@ -2059,6 +2059,11 @@ h1 {
   color: var(--text);
 }
 
+.update-banner.coin-earned-banner {
+  background: color-mix(in srgb, var(--good) 30%, var(--panel));
+  color: var(--text);
+}
+
 .coin-note {
   margin-bottom: 12px;
 }

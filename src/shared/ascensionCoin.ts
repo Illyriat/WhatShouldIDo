@@ -1,4 +1,4 @@
-import type { AntiquityProgress } from './types'
+import type { Account, AntiquityProgress } from './types'
 
 export interface CoinTreasure {
   // The game's antiquity id, the same in every client language.
@@ -292,4 +292,19 @@ export function getCoinProgress(progress: AntiquityProgress): CoinProgress {
   else if (found === statuses.length) stage = 'examine'
 
   return { stage, zones, found, unknown, total: statuses.length }
+}
+
+export interface EarnedCoin {
+  accountName: string
+  server: string
+  // Identifies this account + server's notice once it has been dismissed.
+  noticeId: string
+}
+
+export function getEarnedCoins(accounts: Pick<Account, 'accountName' | 'antiquities'>[]): EarnedCoin[] {
+  return accounts.flatMap(({ accountName, antiquities }) =>
+    Object.entries(antiquities)
+      .filter(([, progress]) => progress.coinRecovered)
+      .map(([server]) => ({ accountName, server, noticeId: `ascension-coin::${accountName}::${server}` }))
+  )
 }
