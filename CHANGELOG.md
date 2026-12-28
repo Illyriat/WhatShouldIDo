@@ -4,6 +4,9 @@ All notable changes to What Should I Do are documented here. Format follows [Kee
 
 ## [Unreleased]
 
+### Added
+- Antiquities: a new sidebar section with an **Al-esh Ascension Coin** page. It shows the next step toward the achievement, which zone treasures are left to excavate (and which are ready to scry now), and which characters can scry the coin. The achievement sits in a box at the top that turns green once it's earned, and a notification appears on every page until you view or dismiss it. Needs the Data Collector addon v1.8.0
+
 ### Security
 - Updated Electron 44.10.2 to 44.13.3 for the latest Chromium and V8 security fixes
 - Patched newly published dependency advisories (`npm audit`: 10 down to 8, none in the packages the app ships with): `semver` 7.7.4 to 7.8.6 inside electron-updater, through an `overrides` entry in `package.json`, and `cross-spawn` 7.0.6 to 7.1.2 (critical, build tool only). `tar` went from 7.5.22 to 7.5.24, which clears only some of its advisories. The 8 remaining (1 high, 7 moderate) are all in electron-builder's packaging tools, which only run at build time

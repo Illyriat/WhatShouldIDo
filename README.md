@@ -73,6 +73,10 @@ A table of each character's home Alliance War campaign, reward tier, and progres
 
 </details>
 
+### Antiquities
+#### Al-esh Ascension Coin
+What's left to do for the Al-esh Ascension Coin achievement: the green, blue and purple treasure in all 44 zones, which ones are ready to scry now, and where to get the coin's lead once they're done. Progress is per account and server, since antiquities are shared by all your characters. One excavation of each treasure is enough - codex entries aren't needed. Once you excavate the coin, the achievement box turns green and a notification appears in the app.
+
 ### Alchemy
 Pick a solvent and 2-3 reagents and see exactly which effects the mix produces (and which land on the wrong side) - or work backwards, pick the effects you want and it lists the reagent combinations that make them, best (cleanest) first. Full reagent/effect data with official in-game icons bundled offline, current for Update 51's alchemy rework (38 reagents, 34 effects, including the new Increase Power, Critical, Force, Mending, Vexation, Damage Shield and Heal Absorption).
 
