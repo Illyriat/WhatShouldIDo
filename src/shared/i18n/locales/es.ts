@@ -32,6 +32,8 @@ export const es: typeof en = {
     allianceRank: 'Rango de Alianza',
     pvp: 'JcJ',
     campaignTiers: 'Niveles de campaña',
+    antiquities: 'Antigüedades',
+    ascensionCoin: 'Al-esh Ascension Coin',
     crafting: 'Artesanía',
     alchemy: 'Alquimia',
     enchanting: 'Encantamiento',
@@ -117,6 +119,38 @@ export const es: typeof en = {
     progress: 'Progreso al siguiente nivel',
     ended: 'Campaña terminada - inicia sesión para actualizar',
     noDataYet: 'Aún no hay datos - inicia sesión con el addon <bold>WhatShouldIDoDataCollector</bold> activo.'
+  },
+
+  ascensionCoin: {
+    couldntLoadTitle: 'No se pudieron cargar los datos de antigüedades',
+    intro: 'Excava el tesoro verde, azul y morado de cada zona para desbloquear la pista de la moneda. Todos tus personajes de un servidor comparten el progreso. Cada zona nueva añade tres tesoros más.',
+    noDataYet: 'Aún no hay datos de antigüedades - actualiza el addon <bold>WhatShouldIDoDataCollector</bold> y luego inicia y cierra sesión una vez.',
+    achievement: 'Logro',
+    inProgress: 'En curso',
+    earned: 'Logro conseguido',
+    earnedNotice: '¡Logro conseguido: Al-esh Ascension Coin! ({{account}}, {{server}})',
+    earnedView: 'Ver',
+    nextStep: 'Siguiente paso',
+    stepTreasures: "La pista de la moneda no aparece hasta excavar los {{total}} tesoros; quedan {{left}}. Localiza y excava los marcados como «Listo para localizar». Cada uno desbloquea el siguiente de su zona.",
+    stepExamine: 'Todos los tesoros están excavados. Ve al Círculo de Anticuarios en Soledad, Skyrim Occidental, y examina la colección de monedas (Curious Coin Collection) sobre una cómoda del último piso para conseguir la pista.',
+    stepScry: 'Tienes la pista. Localiza la Al-esh Ascension Coin en Skyrim Occidental y excávala antes de que caduque la pista.',
+    stepComplete: 'Hecho: has excavado la Al-esh Ascension Coin.',
+    canScry: "Nivel de Adivinación suficiente para la moneda (cuando tengas la pista): {{names}}",
+    nobodyCanScry: 'Ningún personaje registrado puede localizar la moneda todavía. Requiere el nivel 10 de Adivinación y la pasiva Antiquarian Insight V.',
+    treasuresFound: 'Tesoros excavados: {{found}} / {{total}}',
+    unknownNote: "Sin registrar: {{unknown}}. El addon no encontró datos de estos tesoros, así que no se pueden comprobar.",
+    filterZones: 'Filtrar zonas',
+    remaining: 'Pendientes',
+    allZones: 'Todas las zonas',
+    noZonesLeft: 'No quedan zonas: todos los tesoros están excavados.',
+    zone: 'Zona',
+    green: '1. Verde',
+    blue: '2. Azul',
+    purple: '3. Morado',
+    statusDone: 'Excavado',
+    statusNext: 'Listo para localizar',
+    statusLocked: 'Bloqueado',
+    statusUnknown: 'Sin registrar'
   },
 
   alchemy: {
@@ -359,6 +393,10 @@ export const es: typeof en = {
       campaignTiers: {
         label: 'Niveles de campaña',
         description: 'La página Niveles de campaña: el nivel de recompensa y el progreso de cada personaje en su campaña principal de la Guerra de Alianza.'
+      },
+      antiquities: {
+        label: 'Antigüedades',
+        description: 'La página Al-esh Ascension Coin: qué tesoros de zona faltan por excavar antes de desbloquear la pista de la moneda.'
       },
       alchemy: {
         label: 'Alquimia',

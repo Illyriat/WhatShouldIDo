@@ -30,6 +30,8 @@ export const en = {
     allianceRank: 'Alliance Rank',
     pvp: 'PvP',
     campaignTiers: 'Campaign Tiers',
+    antiquities: 'Antiquities',
+    ascensionCoin: 'Al-esh Ascension Coin',
     crafting: 'Crafting',
     alchemy: 'Alchemy',
     enchanting: 'Enchanting',
@@ -114,6 +116,38 @@ export const en = {
     progress: 'Progress to next tier',
     ended: 'Campaign ended - log in to update',
     noDataYet: 'No data yet - log in with the <bold>WhatShouldIDoDataCollector</bold> addon active.'
+  },
+
+  ascensionCoin: {
+    couldntLoadTitle: "Couldn't load antiquity data",
+    intro: "Excavate the green, blue and purple treasure in every zone to unlock the coin's lead. Progress is shared by all your characters on a server. A newly released zone adds three more treasures.",
+    noDataYet: 'No antiquity data yet - update the <bold>WhatShouldIDoDataCollector</bold> addon, then log in and out once.',
+    achievement: 'Achievement',
+    inProgress: 'In progress',
+    earned: 'Achievement earned',
+    earnedNotice: 'Achievement earned: Al-esh Ascension Coin! ({{account}}, {{server}})',
+    earnedView: 'View',
+    nextStep: 'Next step',
+    stepTreasures: "The coin's lead isn't available until all {{total}} treasures are excavated - {{left}} to go. Scry and excavate the ones marked 'Ready to scry' below. Each one unlocks the next in its zone.",
+    stepExamine: 'Every treasure is done. Go to the Antiquarian Circle in Solitude, Western Skyrim, and examine the Curious Coin Collection on a dresser on the top floor to get the lead.',
+    stepScry: 'You have the lead. Scry for the Al-esh Ascension Coin in Western Skyrim and excavate it before the lead expires.',
+    stepComplete: "Done - you've excavated the Al-esh Ascension Coin.",
+    canScry: "Scrying skill high enough for the coin (once you have its lead): {{names}}",
+    nobodyCanScry: 'No recorded character can scry the coin yet. It needs Scrying level 10 and the Antiquarian Insight V passive.',
+    treasuresFound: 'Treasures excavated: {{found}} / {{total}}',
+    unknownNote: "Not recorded: {{unknown}}. The addon found no data for these treasures, so they can't be checked.",
+    filterZones: 'Filter zones',
+    remaining: 'Remaining',
+    allZones: 'All zones',
+    noZonesLeft: 'No zones left - every treasure is excavated.',
+    zone: 'Zone',
+    green: '1. Green',
+    blue: '2. Blue',
+    purple: '3. Purple',
+    statusDone: 'Excavated',
+    statusNext: 'Ready to scry',
+    statusLocked: 'Locked',
+    statusUnknown: 'Not recorded'
   },
 
   alchemy: {
@@ -334,6 +368,10 @@ export const en = {
       campaignTiers: {
         label: 'Campaign Tiers',
         description: "The Campaign Tiers page: each character's reward tier and progress in their home Alliance War campaign."
+      },
+      antiquities: {
+        label: 'Antiquities',
+        description: "The Al-esh Ascension Coin page: which zone treasures are left to excavate before the coin's lead unlocks."
       },
       alchemy: {
         label: 'Alchemy',

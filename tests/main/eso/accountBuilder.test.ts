@@ -28,8 +28,10 @@ async function writeFixtureDocuments(): Promise<string> {
     `WhatShouldIDoDataCollectorVars={["Default"]={["@TestAccount"]={["$AccountWide"]={` +
       `["NA Megaserver"]={` +
       `["championPoints"]=810,` +
+      `["antiquities"]={["coin"]={["recovered"]=0,["hasLead"]=false},["treasures"]={` +
+      `[18]={["name"]="Bosmer Hunting Horn",["zoneId"]=383,["recovered"]=2}}},` +
       `["bankWealth"]={["gold"]=500000,["alliancePoints"]=12000,["telVarStones"]=3000,["writVouchers"]=200},` +
-      `["1001"]={["name"]="Alice",` +
+      `["1001"]={["name"]="Alice",["canScryCoin"]=true,` +
       `["allianceRank"]={["rank"]=23,["subRank"]=1,["currentAP"]=6200000,["apForMaxRank"]=64680000,` +
       `["currentRankStartAP"]=6072000,["currentRankEndAP"]=6918400},` +
       `["wealth"]={["gold"]=15000,["alliancePoints"]=800,["telVarStones"]=50,["writVouchers"]=10},` +
@@ -61,6 +63,13 @@ describe('buildAccounts', () => {
     expect(accounts[0].bankWealth).toEqual({
       'NA Megaserver': { gold: 500000, alliancePoints: 12000, telVarStones: 3000, writVouchers: 200 }
     })
+    expect(accounts[0].antiquities).toEqual({
+      'NA Megaserver': {
+        coinRecovered: false,
+        coinHasLead: false,
+        treasures: [{ id: 18, recovered: true }]
+      }
+    })
     expect(accounts[0].characters).toEqual([
       {
         charId: '1001',
@@ -85,7 +94,8 @@ describe('buildAccounts', () => {
           progress: 1500,
           nextTierTotal: 4000,
           endsAt: 1800000000
-        }
+        },
+        canScryCoin: true
       },
       {
         charId: '1002',
@@ -96,7 +106,8 @@ describe('buildAccounts', () => {
         readyToTrainRiding: false, // no .ridingStats in the fixture for Bob
         allianceRank: null,
         wealth: null,
-        campaignTier: null
+        campaignTier: null,
+        canScryCoin: null
       },
       {
         charId: '2001',
@@ -107,7 +118,8 @@ describe('buildAccounts', () => {
         readyToTrainRiding: false,
         allianceRank: null,
         wealth: null,
-        campaignTier: null
+        campaignTier: null,
+        canScryCoin: null
       }
     ])
   })

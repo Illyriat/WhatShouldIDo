@@ -10,6 +10,7 @@ export const IPC_CHANNELS = {
   setDocumentsPathOverride: 'set-documents-path-override',
   setDisabledFeatures: 'set-disabled-features',
   setLanguage: 'set-language',
+  setDismissedNotices: 'set-dismissed-notices',
   pickDocumentsFolder: 'pick-documents-folder',
   checkForUpdates: 'check-for-updates',
   quitAndInstallUpdate: 'quit-and-install-update',

@@ -19,6 +19,7 @@ export const FEATURE_FLAGS = {
   dungeonChecklist: true,
   allianceRank: true,
   campaignTiers: true,
+  antiquities: true,
   alchemy: true,
   enchanting: true,
   musicBoxes: true,

@@ -1995,6 +1995,89 @@ h1 {
   color: var(--good);
 }
 
+.dungeon-table.coin-table thead th {
+  padding: 8px 12px;
+}
+
+/* Muted until earned, then the whole box turns green. */
+.coin-achievement {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: var(--panel);
+  border-left: 4px solid var(--muted);
+}
+
+.coin-achievement.is-earned {
+  background: color-mix(in srgb, var(--good) 18%, var(--panel));
+  border-color: var(--good);
+}
+
+.coin-achievement__icon {
+  font-size: 2.2rem;
+  line-height: 1.2;
+}
+
+.coin-achievement__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.coin-achievement__body p {
+  margin: 10px 0 0;
+}
+
+.coin-achievement__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.coin-achievement__label {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.coin-achievement__name {
+  margin: 2px 0 0;
+  font-size: 1.25rem;
+}
+
+.coin-achievement__badge {
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px 12px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.coin-achievement.is-earned .coin-achievement__badge {
+  border-color: var(--good);
+  color: var(--text);
+}
+
+.update-banner.coin-earned-banner {
+  background: color-mix(in srgb, var(--good) 30%, var(--panel));
+  color: var(--text);
+}
+
+.coin-note {
+  margin-bottom: 12px;
+}
+
+.coin-table td.is-next {
+  color: var(--accent2);
+}
+
+.coin-table__status {
+  display: block;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
 .musicbox-table__empty {
   text-align: center;
   padding: 20px;

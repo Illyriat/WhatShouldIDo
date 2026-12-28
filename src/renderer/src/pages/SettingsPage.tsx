@@ -47,6 +47,7 @@ const DATA_COLLECTOR_FLAGS: FeatureFlag[] = [
   'ridingTraining',
   'allianceRank',
   'campaignTiers',
+  'antiquities',
   'welcomeBanner',
   'wealthTracker',
   'musicBoxes'

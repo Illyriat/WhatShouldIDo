@@ -13,6 +13,7 @@ export type Page =
   | 'dungeons-arenas'
   | 'alliancerank'
   | 'campaigntiers'
+  | 'ascensioncoin'
   | 'alchemy'
   | 'enchanting'
   | 'musicboxes'
@@ -53,6 +54,11 @@ export const ALL_NAV_ITEMS: NavItem[] = [
       { page: 'alliancerank', labelKey: 'sidebar.allianceRank', flag: 'allianceRank' },
       { page: 'campaigntiers', labelKey: 'sidebar.campaignTiers', flag: 'campaignTiers' }
     ]
+  },
+  {
+    group: 'antiquities',
+    labelKey: 'sidebar.antiquities',
+    children: [{ page: 'ascensioncoin', labelKey: 'sidebar.ascensionCoin', flag: 'antiquities' }]
   },
   {
     group: 'crafting',

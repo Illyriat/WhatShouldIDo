@@ -8,7 +8,12 @@ import { detectAddons } from '../eso/addonDetector'
 import { getAddonInstallStatus, installDataCollector } from '../eso/addonInstaller'
 import { bundledDataCollectorDir } from '../addonBundle'
 import { restartAutoRefreshWatcher } from '../autoRefresh'
-import { validateDisabledFeatures, validateDocumentsPathOverride, validateLanguage } from './validation'
+import {
+  validateDisabledFeatures,
+  validateDismissedNotices,
+  validateDocumentsPathOverride,
+  validateLanguage
+} from './validation'
 
 function defaultDocumentsPath(): string {
   return join(homedir(), 'Documents')
@@ -20,6 +25,7 @@ export async function getAppSettings(): Promise<AppSettings> {
     documentsPathOverride: stored.documentsPathOverride,
     defaultDocumentsPath: defaultDocumentsPath(),
     disabledFeatures: stored.disabledFeatures ?? [],
+    dismissedNotices: stored.dismissedNotices ?? [],
     language: stored.language
   }
 }
@@ -55,6 +61,12 @@ export async function setDisabledFeatures(flags: string[]): Promise<AppSettings>
   return getAppSettings()
 }
 
+export async function setDismissedNotices(ids: string[]): Promise<AppSettings> {
+  const stored = await readPersistedSettings()
+  await writePersistedSettings({ ...stored, dismissedNotices: ids })
+  return getAppSettings()
+}
+
 export async function setLanguage(language: string): Promise<AppSettings> {
   const stored = await readPersistedSettings()
   await writePersistedSettings({ ...stored, language })
@@ -81,6 +93,9 @@ export function registerSettingsIpcHandlers(): void {
   )
   ipcMain.handle(IPC_CHANNELS.setDisabledFeatures, (_event, flags: unknown) =>
     setDisabledFeatures(validateDisabledFeatures(flags))
+  )
+  ipcMain.handle(IPC_CHANNELS.setDismissedNotices, (_event, ids: unknown) =>
+    setDismissedNotices(validateDismissedNotices(ids))
   )
   ipcMain.handle(IPC_CHANNELS.setLanguage, (_event, language: unknown) => setLanguage(validateLanguage(language)))
   ipcMain.handle(IPC_CHANNELS.pickDocumentsFolder, () => pickDocumentsFolder())

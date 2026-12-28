@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import Sidebar, { type Page } from './components/Sidebar'
 import UpdateBanner from './components/UpdateBanner'
+import CoinEarnedBanner from './components/CoinEarnedBanner'
 import HomePage from './pages/HomePage'
 import DungeonsPage, { type DungeonSection } from './pages/DungeonsPage'
 import AllianceRankPage from './pages/AllianceRankPage'
 import CampaignTiersPage from './pages/CampaignTiersPage'
+import AscensionCoinPage from './pages/AscensionCoinPage'
 import AlchemyPage from './pages/AlchemyPage'
 import EnchantingPage from './pages/EnchantingPage'
 import MusicBoxesPage from './pages/MusicBoxesPage'
@@ -45,6 +47,16 @@ function App(): React.JSX.Element {
       />
       <div className="layout__content">
         <UpdateBanner updater={updater} />
+        {features.isEnabled('antiquities') && (
+          <CoinEarnedBanner
+            accountSelection={accountSelection}
+            onView={(coin) => {
+              accountSelection.setSelectedAccount(coin.accountName)
+              accountSelection.setSelectedServer(coin.server)
+              setActivePage('ascensioncoin')
+            }}
+          />
+        )}
         {activePage === 'home' && <HomePage accountSelection={accountSelection} features={features} />}
         {dungeonSection && features.isEnabled('dungeonChecklist') && (
           <DungeonsPage accountSelection={accountSelection} section={dungeonSection} />
@@ -54,6 +66,9 @@ function App(): React.JSX.Element {
         )}
         {activePage === 'campaigntiers' && features.isEnabled('campaignTiers') && (
           <CampaignTiersPage accountSelection={accountSelection} />
+        )}
+        {activePage === 'ascensioncoin' && features.isEnabled('antiquities') && (
+          <AscensionCoinPage accountSelection={accountSelection} />
         )}
         {activePage === 'alchemy' && features.isEnabled('alchemy') && <AlchemyPage />}
         {activePage === 'enchanting' && features.isEnabled('enchanting') && <EnchantingPage />}

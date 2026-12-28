@@ -22,6 +22,13 @@ export function validateDisabledFeatures(value: unknown): FeatureFlag[] {
   )
 }
 
+export function validateDismissedNotices(value: unknown): string[] {
+  if (!Array.isArray(value) || !value.every((id) => typeof id === 'string')) {
+    throw new TypeError('Dismissed notices must be an array of strings.')
+  }
+  return value
+}
+
 export function validateLanguage(value: unknown): string {
   if (typeof value !== 'string' || !FEATURE_FLAGS.languageSupport.some((entry) => entry.code === value)) {
     throw new TypeError('Unsupported language.')
