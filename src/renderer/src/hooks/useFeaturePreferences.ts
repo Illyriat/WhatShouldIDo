@@ -37,6 +37,11 @@ export const USER_TOGGLEABLE_FEATURES: {
     labelKey: 'settings.features.campaignTiers.label',
     descriptionKey: 'settings.features.campaignTiers.description'
   },
+  {
+    flag: 'antiquities',
+    labelKey: 'settings.features.antiquities.label',
+    descriptionKey: 'settings.features.antiquities.description'
+  },
   { flag: 'alchemy', labelKey: 'settings.features.alchemy.label', descriptionKey: 'settings.features.alchemy.description' },
   { flag: 'enchanting', labelKey: 'settings.features.enchanting.label', descriptionKey: 'settings.features.enchanting.description' },
   {

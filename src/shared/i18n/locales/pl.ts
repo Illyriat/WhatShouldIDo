@@ -43,6 +43,8 @@ const plTranslation = {
     allianceRank: 'Ranga Sojuszu',
     pvp: 'PvP',
     campaignTiers: 'Progi kampanii',
+    antiquities: 'Antyki',
+    ascensionCoin: 'Al-esh Ascension Coin',
     crafting: 'Rzemiosło',
     alchemy: 'Alchemia',
     enchanting: 'Zaklinanie',
@@ -130,6 +132,36 @@ const plTranslation = {
     progress: 'Postęp do następnego progu',
     ended: 'Kampania zakończona - zaloguj się, aby zaktualizować',
     noDataYet: 'Brak danych - zaloguj się z aktywnym dodatkiem <bold>WhatShouldIDoDataCollector</bold>.'
+  },
+
+  ascensionCoin: {
+    couldntLoadTitle: 'Nie udało się wczytać danych o antykach',
+    intro: 'Wykop zielony, niebieski i fioletowy skarb w każdej strefie, aby odblokować trop monety. Postęp jest wspólny dla wszystkich twoich postaci na serwerze. Każda nowa strefa dodaje trzy kolejne skarby.',
+    noDataYet: 'Brak danych o antykach - zaktualizuj dodatek <bold>WhatShouldIDoDataCollector</bold>, a potem raz się zaloguj i wyloguj.',
+    achievement: 'Osiągnięcie',
+    inProgress: 'W toku',
+    earned: 'Osiągnięcie zdobyte',
+    nextStep: 'Następny krok',
+    stepTreasures: "Trop monety pojawi się dopiero po wykopaniu wszystkich skarbów ({{total}}) - pozostało: {{left}}. Zlokalizuj i wykop te oznaczone poniżej jako „Gotowy do lokalizacji”. Każdy odblokowuje następny w swojej strefie.",
+    stepExamine: 'Wszystkie skarby są wykopane. Idź do Kręgu Antykwariuszy w Samotni w Zachodnim Skyrim i obejrzyj kolekcję monet (Curious Coin Collection) na komodzie na najwyższym piętrze, aby zdobyć trop.',
+    stepScry: 'Masz trop. Zlokalizuj Al-esh Ascension Coin w Zachodnim Skyrim i wykop ją, zanim trop wygaśnie.',
+    stepComplete: 'Gotowe - Al-esh Ascension Coin została wykopana.',
+    canScry: "Wystarczający poziom Scrying dla monety (gdy zdobędziesz trop): {{names}}",
+    nobodyCanScry: 'Żadna zapisana postać nie może jeszcze zlokalizować monety. Wymagany jest 10. poziom Scrying i umiejętność pasywna Antiquarian Insight V.',
+    treasuresFound: 'Wykopane skarby: {{found}} / {{total}}',
+    unknownNote: "Niezapisane: {{unknown}}. Dodatek nie znalazł danych o tych skarbach, więc nie można ich sprawdzić.",
+    filterZones: 'Filtruj strefy',
+    remaining: 'Pozostałe',
+    allZones: 'Wszystkie strefy',
+    noZonesLeft: 'Nie ma już stref - wszystkie skarby są wykopane.',
+    zone: 'Strefa',
+    green: '1. Zielony',
+    blue: '2. Niebieski',
+    purple: '3. Fioletowy',
+    statusDone: 'Wykopany',
+    statusNext: 'Gotowy do lokalizacji',
+    statusLocked: 'Zablokowany',
+    statusUnknown: 'Niezapisany'
   },
 
   alchemy: {
@@ -376,6 +408,10 @@ const plTranslation = {
       campaignTiers: {
         label: 'Progi kampanii',
         description: 'Strona Progi kampanii: próg nagrody i postęp każdej postaci w jej kampanii macierzystej Wojny Sojuszy.'
+      },
+      antiquities: {
+        label: 'Antyki',
+        description: 'Strona Al-esh Ascension Coin: które skarby stref trzeba jeszcze wykopać, aby odblokować trop monety.'
       },
       alchemy: {
         label: 'Alchemia',

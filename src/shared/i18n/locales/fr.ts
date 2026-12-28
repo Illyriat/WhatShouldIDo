@@ -32,6 +32,8 @@ export const fr: typeof en = {
     allianceRank: "Rang d'Alliance",
     pvp: 'JcJ',
     campaignTiers: 'Paliers de campagne',
+    antiquities: 'Antiquités',
+    ascensionCoin: 'Al-esh Ascension Coin',
     crafting: 'Artisanat',
     alchemy: 'Alchimie',
     enchanting: 'Enchantement',
@@ -118,6 +120,36 @@ export const fr: typeof en = {
     progress: 'Progression vers le palier suivant',
     ended: 'Campagne terminée - connectez-vous pour mettre à jour',
     noDataYet: "Aucune donnée pour le moment - connectez-vous avec l'addon <bold>WhatShouldIDoDataCollector</bold> actif."
+  },
+
+  ascensionCoin: {
+    couldntLoadTitle: "Impossible de charger les données d'antiquités",
+    intro: "Excavez le trésor vert, bleu et violet de chaque zone pour débloquer la piste de la pièce. La progression est partagée par tous vos personnages d'un même serveur. Chaque nouvelle zone ajoute trois trésors.",
+    noDataYet: "Aucune donnée d'antiquités pour le moment - mettez à jour l'addon <bold>WhatShouldIDoDataCollector</bold>, puis connectez-vous et déconnectez-vous une fois.",
+    achievement: 'Succès',
+    inProgress: 'En cours',
+    earned: 'Succès obtenu',
+    nextStep: 'Prochaine étape',
+    stepTreasures: "La piste de la pièce n'est disponible qu'une fois les {{total}} trésors excavés - il en reste {{left}}. Sondez et excavez ceux marqués « Prêt à sonder » ci-dessous. Chacun débloque le suivant dans sa zone.",
+    stepExamine: 'Tous les trésors sont excavés. Rendez-vous au Cercle des antiquaires à Solitude, en Bordeciel occidentale, et examinez la collection de pièces (Curious Coin Collection) sur une commode au dernier étage pour obtenir la piste.',
+    stepScry: "Vous avez la piste. Sondez l'Al-esh Ascension Coin en Bordeciel occidentale et excavez-la avant l'expiration de la piste.",
+    stepComplete: "Terminé - vous avez excavé l'Al-esh Ascension Coin.",
+    canScry: "Niveau de Sondage suffisant pour la pièce (une fois la piste obtenue) : {{names}}",
+    nobodyCanScry: 'Aucun personnage enregistré ne peut encore sonder la pièce. Il faut le niveau 10 de Sondage et le passif Antiquarian Insight V.',
+    treasuresFound: 'Trésors excavés : {{found}} / {{total}}',
+    unknownNote: "Non enregistrés : {{unknown}}. L'addon n'a trouvé aucune donnée pour ces trésors ; ils ne peuvent donc pas être vérifiés.",
+    filterZones: 'Filtrer les zones',
+    remaining: 'Restantes',
+    allZones: 'Toutes les zones',
+    noZonesLeft: 'Aucune zone restante - tous les trésors sont excavés.',
+    zone: 'Zone',
+    green: '1. Vert',
+    blue: '2. Bleu',
+    purple: '3. Violet',
+    statusDone: 'Excavé',
+    statusNext: 'Prêt à sonder',
+    statusLocked: 'Verrouillé',
+    statusUnknown: 'Non enregistré'
   },
 
   alchemy: {
@@ -360,6 +392,10 @@ export const fr: typeof en = {
       campaignTiers: {
         label: 'Paliers de campagne',
         description: "La page Paliers de campagne : le palier de récompense et la progression de chaque personnage dans sa campagne d'attache de la guerre d'Alliance."
+      },
+      antiquities: {
+        label: 'Antiquités',
+        description: "La page Al-esh Ascension Coin : les trésors de zone qu'il reste à excaver avant de débloquer la piste de la pièce."
       },
       alchemy: {
         label: 'Alchimie',
