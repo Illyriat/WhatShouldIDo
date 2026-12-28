@@ -5,7 +5,8 @@ All notable changes to What Should I Do are documented here. Format follows [Kee
 ## [Unreleased]
 
 ### Security
-- Updated Electron 44.10.2 to 44.11.4 for the latest Chromium and V8 security fixes
+- Updated Electron 44.10.2 to 44.13.3 for the latest Chromium and V8 security fixes
+- Patched newly published dependency advisories (`npm audit`: 10 down to 8, none in the packages the app ships with): `semver` 7.7.4 to 7.8.6 inside electron-updater, through an `overrides` entry in `package.json`, and `cross-spawn` 7.0.6 to 7.1.2 (critical, build tool only). `tar` went from 7.5.22 to 7.5.24, which clears only some of its advisories. The 8 remaining (1 high, 7 moderate) are all in electron-builder's packaging tools, which only run at build time
 - The app window now runs sandboxed. The preload script is built as CommonJS (`out/preload/index.cjs`) because a sandboxed preload can't be an ES module
 - Settings changes sent from the UI are validated before they're saved: the Documents folder must be an absolute path, the language must be one the app has, and unknown feature names are dropped
 - The SavedVariables reader stores a `__proto__` table key as plain data instead of letting it replace the object's prototype
